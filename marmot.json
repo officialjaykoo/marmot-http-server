@@ -1,0 +1,5 @@
+{
+  "name": "http-server",
+  "provides": ["http-server"],
+  "native": { "cargo": "native/Cargo.toml", "modules": ["native/server.rs"] }
+}

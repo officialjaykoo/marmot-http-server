@@ -1,0 +1,18 @@
+# Tests of the http-server package (they start the compiled server and talk HTTP to it):
+#   MARMOT=/path/to/marmot cargo test --manifest-path tests/rust/Cargo.toml
+# Commit the package first: the tests add it with `marmot add <folder>@HEAD`.
+[package]
+name = "http-server-tests"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[[test]]
+name = "todo_api"
+path = "todo_api.rs"
+
+[[test]]
+name = "concurrent"
+path = "concurrent.rs"
