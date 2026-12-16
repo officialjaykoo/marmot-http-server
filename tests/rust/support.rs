@@ -26,7 +26,8 @@ pub fn project(dir: &Path) {
     let here = repo();
     let sqlite = here.join("../marmot-sqlite").canonicalize().expect("../marmot-sqlite next to this package");
     for (name, folder) in [("http-server", here.as_path()), ("sqlite", sqlite.as_path())] {
-        let spec = format!("{}@HEAD", folder.display());
+        let shown = folder.display().to_string();
+        let spec = format!("{}@HEAD", shown.strip_prefix(r"\\?\").unwrap_or(&shown));
         let out = Command::new(marmot()).args(["add", &spec, "--as", name]).current_dir(dir).output().expect("marmot add");
         assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
     }
