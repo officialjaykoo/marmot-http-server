@@ -38,9 +38,9 @@ if [ -f "$here/tests/check.cases" ]; then
   mkdir -p "$proj/cases"
   awk -v dir="$proj/cases" '
     /^#/ && !name { next }
-    /^=== / { name = substr($0, 5); file = dir "/" name ".marmot.ts"; exp = dir "/" name ".expect"; head = 1; printf "" > file; printf "" > exp; next }
-    name && head && /^expect: / { print substr($0, 9) > exp; next }
-    name && head && /^message: / { print $0 >> exp; next }
+    /^=== / { name = substr($0, 5); file = dir "/" name ".marmot.ts"; ef = dir "/" name ".expect"; head = 1; printf "" > file; printf "" > ef; next }
+    name && head && /^expect: / { print substr($0, 9) > ef; next }
+    name && head && /^message: / { print $0 >> ef; next }
     name { head = 0; print > file }
   ' "$here/tests/check.cases"
   for src in "$proj"/cases/*.marmot.ts; do
