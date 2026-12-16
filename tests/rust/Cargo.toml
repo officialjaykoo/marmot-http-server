@@ -16,3 +16,6 @@ path = "todo_api.rs"
 [[test]]
 name = "concurrent"
 path = "concurrent.rs"
+
+[dev-dependencies]
+serde_json = "1.0.157"
